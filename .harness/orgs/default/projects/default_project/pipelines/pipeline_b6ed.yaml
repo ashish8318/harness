@@ -11,13 +11,9 @@ pipeline:
           run:
             env:
               SNOWFLAKE_PRIVATE_KEY: ${{ secrets.getValue("secret_7d85") }}
-            script: "echo \"hello world\"\r
-
-              if [ -n \"$SNOWFLAKE_PRIVATE_KEY\" ]; then\r
-
-              \  echo \"Secret loaded\"\r
-
-              fi"
+            script: |-
+              echo "hello world"
+              [ -n "$SNOWFLAKE_PRIVATE_KEY" ] && echo "Secret loaded"
     - id: buildTestHostedLinuxStage_1
       name: Build and Test on Harness Cloud
       clone:
