@@ -18,3 +18,16 @@ pipeline:
               \  echo \"Secret loaded\"\r
 
               fi"
+    - id: buildTestHostedLinuxStage_1
+      name: Build and Test on Harness Cloud
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - id: run
+          name: Run
+          run:
+            shell: bash
+            script: |-
+              echo "hello World"
