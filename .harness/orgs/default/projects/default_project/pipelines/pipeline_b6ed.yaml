@@ -1,0 +1,20 @@
+pipeline:
+  description: Reads a secret into an environment variable
+  tags:
+    ai_generated: ""
+  stages:
+    - id: read_secret_stage
+      name: Read Secret
+      steps:
+        - id: read_secret_step
+          name: Read Secret
+          run:
+            env:
+              SNOWFLAKE_PRIVATE_KEY: ${{ secrets.getValue("secret_7d85") }}
+            script: "echo \"hello world\"\r
+
+              if [ -n \"$SNOWFLAKE_PRIVATE_KEY\" ]; then\r
+
+              \  echo \"Secret loaded\"\r
+
+              fi"
