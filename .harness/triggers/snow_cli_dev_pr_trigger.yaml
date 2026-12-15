@@ -2,9 +2,10 @@ trigger:
   name: Snowflake CLI - PR to dev
   identifier: snow_cli_dev_pr_trigger
   enabled: true
-  orgIdentifier: drna-pipeline
-  projectIdentifier: drna-pipeline-project
+  orgIdentifier: drna_pipeline
+  projectIdentifier: drna_pipeline_project
   pipelineIdentifier: snow_cli_pr_pipeline
+  pipelineBranchName: dev
   source:
     type: Webhook
     spec:
@@ -12,7 +13,7 @@ trigger:
       spec:
         type: PullRequest
         spec:
-          connectorRef: drna-git-connector
+          connectorRef: drna_git_connector
           autoAbortPreviousExecutions: false
           payloadConditions: []
           headerConditions: []
