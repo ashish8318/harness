@@ -1,8 +1,8 @@
 pipeline:
-  name: Snowflake CLI PR
+  name: snow_cli_pr_pipeline
   identifier: snow_cli_pr_pipeline
-  orgIdentifier: drna-pipeline
-  projectIdentifier: drna-pipeline-project
+  orgIdentifier: drna_pipeline
+  projectIdentifier: drna_pipeline_project
   description: Set up Snowflake CLI and report the triggering commit
   tags:
     ai_generated: ""
