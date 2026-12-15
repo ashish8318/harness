@@ -1,0 +1,33 @@
+pipeline:
+  name: Snowflake CLI PR
+  identifier: snow_cli_pr_pipeline
+  orgIdentifier: drna-pipeline
+  projectIdentifier: drna-pipeline-project
+  description: Set up Snowflake CLI and report the triggering commit
+  tags:
+    ai_generated: ""
+  stages:
+    - id: snow_cli_setup_stage
+      name: Set Up Snowflake CLI
+      clone:
+        enabled: true
+      steps:
+        - id: setup_snow_cli
+          name: Install Snowflake CLI
+          run:
+            shell: bash
+            env:
+              SNOWFLAKE_PRIVATE_KEY: ${{ secrets.getValue("drna_snow_pky") }}
+            script: |-
+              python -m pip install --upgrade snowflake-cli-labs
+              snow --version
+
+              if [ -z "$SNOWFLAKE_PRIVATE_KEY" ]; then
+                echo "Harness secret drna_snow_pky is not configured or is empty." >&2
+                exit 1
+              fi
+              echo "Harness secret drna_snow_pky is available."
+
+              echo "Commit: $(git rev-parse HEAD)"
+              echo "Commit message:"
+              git log -1 --format=%B

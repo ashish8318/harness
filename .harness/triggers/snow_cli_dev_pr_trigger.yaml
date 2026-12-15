@@ -1,0 +1,25 @@
+trigger:
+  name: Snowflake CLI - PR to dev
+  identifier: snow_cli_dev_pr_trigger
+  enabled: true
+  orgIdentifier: drna-pipeline
+  projectIdentifier: drna-pipeline-project
+  pipelineIdentifier: snow_cli_pr_pipeline
+  source:
+    type: Webhook
+    spec:
+      type: Github
+      spec:
+        type: PullRequest
+        spec:
+          connectorRef: drna-git-connector
+          autoAbortPreviousExecutions: false
+          payloadConditions: []
+          headerConditions: []
+          actions:
+            - Open
+            - Reopen
+            - Synchronize
+          repoName: harness
+          event: PullRequest
+          targetBranch: dev
