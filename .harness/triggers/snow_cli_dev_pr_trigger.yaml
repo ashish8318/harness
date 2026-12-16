@@ -1,11 +1,11 @@
 trigger:
-  name: Snowflake CLI - PR to dev
+  name: Snowflake CLI - PR to main
   identifier: snow_cli_dev_pr_trigger
   enabled: true
   orgIdentifier: drna_pipeline
   projectIdentifier: drna_pipeline_project
   pipelineIdentifier: snow_cli_pr_pipeline
-  pipelineBranchName: dev
+  pipelineBranchName: main
   source:
     type: Webhook
     spec:
@@ -23,4 +23,4 @@ trigger:
             - Synchronize
           repoName: harness
           event: PullRequest
-          targetBranch: dev
+          targetBranch: main
