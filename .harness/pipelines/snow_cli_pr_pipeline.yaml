@@ -1,0 +1,51 @@
+pipeline:
+  name: snow_cli_pr_pipeline
+  description: Set up Snowflake CLI and report the triggering commit
+  tags:
+    ai_generated: ""
+  inputs:
+    repository:
+      type: string
+      required: true
+      default: harness
+      description: GitHub repository to clone
+    branch:
+      type: string
+      required: true
+      description: Branch to check out
+  clone:
+    enabled: true
+    connector: drna_git_connector
+    repo: ${{ inputs.repository }}
+    ref:
+      type: branch
+      name: ${{ inputs.branch }}
+  stages:
+    - id: snow_cli_setup_stage
+      name: Set Up Snowflake CLI
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      steps:
+        - id: setup_snow_cli
+          name: Install Snowflake CLI
+          run:
+            shell: bash
+            env:
+              SNOWFLAKE_PRIVATE_KEY: <+secrets.getValue("drna_snow_pky")>
+            script: |-
+              python3 -m venv .venv
+              . .venv/bin/activate
+              pip install --upgrade snowflake-cli
+              snow --version
+
+              if [ -z "$SNOWFLAKE_PRIVATE_KEY" ]; then
+                echo "Harness secret drna_snow_pky is not configured or is empty." >&2
+                exit 1
+              fi
+              echo "Harness secret drna_snow_pky is available."
+
+              echo "Commit: $(git rev-parse HEAD)"
+              echo "Commit message:"
+              git log -1 --format=%B
